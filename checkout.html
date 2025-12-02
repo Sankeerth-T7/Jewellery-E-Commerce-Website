@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jewellery Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #fffaf2, #f6e8c8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Checkout Container */
+.checkout-sidebar {
+    width: 580px;
+    max-width: 95%;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(218, 165, 32, 0.4);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(218, 165, 32, 0.2);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Header */
+.checkout-header {
+    background: linear-gradient(135deg, #DAA520, #FFD700);
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 20px 20px 0 0;
+    color: #000;
+    position: relative;
+}
+.checkout-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.close-btn {
+    background: rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.close-btn:hover {
+    background: rgba(255,255,255,0.6);
+    transform: rotate(90deg);
+}
+
+/* Content Section */
+.payment-section {
+    padding: 35px 30px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Headings */
+.payment-methods h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #8B7500;
+    position: relative;
+}
+.payment-methods h3::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 2px;
+    background: #DAA520;
+    bottom: -8px;
+    left: 0;
+}
+
+/* Payment Option Card */
+.method {
+    background: #fff;
+    border: 1px solid rgba(218,165,32,0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+.method:hover {
+    box-shadow: 0 6px 25px rgba(218,165,32,0.25);
+    transform: translateY(-2px);
+}
+.method.active {
+    border-color: #B8860B;
+    box-shadow: 0 0 15px rgba(218,165,32,0.3);
+}
+
+/* Radio Buttons */
+.method input[type="radio"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #B8860B;
+    border-radius: 50%;
+    margin-right: 10px;
+    cursor: pointer;
+    position: relative;
+}
+.method input[type="radio"]:checked {
+    background: #B8860B;
+}
+.method input[type="radio"]:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.method label {
+    font-weight: 500;
+    color: #000;
+    cursor: pointer;
+}
+
+/* Input Fields */
+.input-field {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: 1px solid rgba(218,165,32,0.4);
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fffdf5;
+    color: #000;
+}
+.input-field:focus {
+    outline: none;
+    border-color: #DAA520;
+    box-shadow: 0 0 0 3px rgba(218,165,32,0.2);
+}
+.expiry-cvv {
+    display: flex;
+    gap: 15px;
+}
+
+/* Pay Button */
+.pay-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #FFD700, #DAA520);
+    border: none;
+    border-radius: 12px;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 16px;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 25px;
+    text-transform: uppercase;
+}
+.pay-btn:hover {
+    background: linear-gradient(135deg, #DAA520, #FFD700);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(218,165,32,0.5);
+}
+
+/* Loader */
+.loader {
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top: 3px solid #000;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Hide inactive sections */
+.method:not(.active) .card-details,
+.method:not(.active) .input-field,
+.method:not(.active) select {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkout-sidebar {
+        width: 95%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="checkout-sidebar">
+    <div class="checkout-header">
+        <h2>Secure Checkout</h2>
+        <span class="close-btn">&times;</span>
+    </div>
+
+    <div class="payment-section">
+        <div class="payment-methods">
+            <h3>Select Payment Method</h3>
+
+            <!-- Credit Card -->
+            <div class="method active">
+                <input type="radio" id="creditCard" name="payment" checked>
+                <label for="creditCard">Credit / Debit Card</label>
+                <div class="card-details">
+                    <input type="text" placeholder="Card Number" class="input-field">
+                    <input type="text" placeholder="Name on Card" class="input-field">
+                    <div class="expiry-cvv">
+                        <input type="text" placeholder="MM/YY" class="input-field">
+                        <input type="text" placeholder="CVV" class="input-field">
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPI -->
+            <div class="method">
+                <input type="radio" id="upi" name="payment">
+                <label for="upi">UPI Payment</label>
+                <input type="text" placeholder="Enter UPI ID (e.g., user@paytm)" class="input-field">
+            </div>
+
+            <!-- Net Banking -->
+            <div class="method">
+                <input type="radio" id="netbanking" name="payment">
+                <label for="netbanking">Net Banking</label>
+                <select class="input-field" id="bankSelect">
+                    <option value="">Select Your Bank</option>
+                    <option value="https://netbanking.hdfcbank.com/netbanking/">HDFC Bank</option>
+                    <option value="https://www.icicibank.com/personal-banking/ways-to-bank/net-banking?ITM=nli_impactAssessmentReports_na_footer_3_CMS_waysToBank_internetBanking_NLI">ICICI Bank</option>
+                    <option value="https://www.onlinesbi.sbi/">State Bank of India</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="pay-btn">Pay Now</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const radioButtons = document.querySelectorAll('input[type="radio"]');
+    const methods = document.querySelectorAll('.method');
+    const payBtn = document.querySelector('.pay-btn');
+    const bankSelect = document.getElementById('bankSelect');
+
+    // Switch active method
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', () => {
+            methods.forEach(m => m.classList.remove('active'));
+            if (radio.checked) radio.closest('.method').classList.add('active');
+        });
+    });
+
+    // Close button
+    document.querySelector('.close-btn').addEventListener('click', () => {
+        document.querySelector('.checkout-sidebar').style.display = 'none';
+    });
+
+    // Pay button logic
+    payBtn.addEventListener('click', () => {
+        payBtn.disabled = true;
+        payBtn.innerHTML = `<span class="loader"></span>Processing...`;
+
+        setTimeout(() => {
+            const activeMethod = document.querySelector('.method.active input[type="radio"]').id;
+
+            if (activeMethod === 'netbanking') {
+                const bankUrl = bankSelect.value;
+                if (bankUrl) {
+                    window.open(bankUrl, '_blank'); // Open in new tab
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = "Pay Now";
+                    return;
+                } else {
+                    alert("Please select your bank before proceeding.");
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = "Pay Now";
+                    return;
+                }
+            }
+
+            // Generate fake order ID for other payments
+            const orderId = "JWL" + Math.floor(100000 + Math.random() * 900000);
+            window.location.href = `order-confirmation.html?orderId=${orderId}`;
+        }, 2000);
+    });
+});
+</script>
+
+</body>
+</html>

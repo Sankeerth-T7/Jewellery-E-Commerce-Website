@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - Ashirwaad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #faf9f7 0%, #f5f1ec 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .confirmation-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .header-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-section p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section {
+            padding: 45px 35px;
+        }
+
+        .brand-name {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-name span {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 40px;
+            height: 2px;
+            background: #d4af37;
+            margin: 15px auto;
+        }
+
+        .order-details {
+            background: #faf9f7;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #d4af37;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-family: 'Courier New', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .confirmation-message {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 30px 0;
+        }
+
+        .confirmation-message strong {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-top: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-secondary {
+            background: #f5f1ec;
+            color: #1a1a1a;
+            border: 1px solid #e0dbd5;
+        }
+
+        .btn-secondary:hover {
+            background: #ede8e1;
+            border-color: #d4af37;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 25px;
+            line-height: 1.5;
+            letter-spacing: 0.2px;
+        }
+
+        .footer-text a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .content-section {
+                padding: 30px 20px;
+            }
+
+            .header-section h1 {
+                font-size: 32px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .confirmation-card {
+                border-radius: 8px;
+            }
+
+            .order-details {
+                padding: 20px;
+            }
+        }
+
+        .checkmark {
+            position: relative;
+            display: inline-block;
+        }
+
+        .checkmark::after {
+            content: '✓';
+            color: #ffffff;
+            font-size: 35px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="confirmation-card">
+            <!-- Header Section -->
+            <div class="header-section">
+                <div class="success-icon">
+                    <span class="checkmark"></span>
+                </div>
+                <h1>Order Confirmed</h1>
+                <p>Your order has been successfully placed</p>
+            </div>
+
+            <!-- Content Section -->
+            <div class="content-section">
+                <div class="brand-name">
+                    <span>ASHIRWAAD</span>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="confirmation-message">
+                    <p>Thank you for your trust and patronage. We're delighted to process your order with utmost care and precision.</p>
+                </div>
+
+                <!-- Order Details -->
+                <div class="order-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Order ID</span>
+                        <span class="detail-value" id="orderId">ASH-2025-000001</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Order Date</span>
+                        <span class="detail-value" id="orderDate">14 October 2025</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status</span>
+                        <span style="font-size: 13px;">
+                            <span class="status-badge">✓ Confirmed</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="confirmation-message">
+                    <p>A detailed confirmation email with order summary and delivery information has been sent to your registered email address.</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='index1.html'">Continue Shopping</button>
+                   
+                </div>
+
+                <!-- Footer Text -->
+                <div class="footer-text">
+                    <p>If you have any questions, please contact us at <strong>support@ashirwaad.com</strong> or call <strong>1800-123-4567</strong></p>
+                    <p style="margin-top: 10px;">We appreciate your business and look forward to serving you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get orderId from URL parameter
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get('orderId');
+        
+        if (orderId) {
+            document.getElementById('orderId').textContent = orderId;
+        }
+
+        // Set current date
+        const today = new Date();
+        const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('orderDate').textContent = today.toLocaleDateString('en-IN', dateOptions);
+
+        // Optional: Scroll to top on page load
+        window.scrollTo(0, 0);
+    </script>
+</body>
+</html>

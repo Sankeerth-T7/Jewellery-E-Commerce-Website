@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+
+  <!-- Luxury serif font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif;
+      background: url("images/banner/banner2222.jpg") no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Enhanced dark overlay with subtle animation */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+      50% { box-shadow: 0 8px 35px rgba(168, 116, 26, 0.3), 0 0 0 1px rgba(255, 241, 211, 0.2); }
+    }
+
+    .login-box {
+      position: relative;
+      background: rgba(255, 241, 211, 0.95);
+      padding: 50px 40px;
+      border-radius: 25px;
+      width: 550px;
+      max-width: 90%;
+      text-align: center;
+      color: black;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(168, 116, 26, 0.2);
+      backdrop-filter: blur(10px);
+      animation: slideInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .login-box:hover {
+      animation: glow 3s ease-in-out infinite;
+      transform: translateY(-2px);
+    }
+
+    .login-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #a8741a, #d4af37, #a8741a);
+      border-radius: 25px 25px 0 0;
+      animation: shimmer 2s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    .login-box h2 {
+      margin-bottom: 35px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #a8741a;
+      position: relative;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .login-box h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #a8741a, transparent);
+      border-radius: 2px;
+    }
+
+    .input-group {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .login-box input {
+      width: 80%;
+      padding: 16px 20px;
+      margin: 12px 0;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.8);
+      color: black;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .login-box input:focus {
+      outline: none;
+      border-color: #a8741a;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 3px rgba(168, 116, 26, 0.2), inset 0 2px 4px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+
+    .login-box input::placeholder {
+      color: #666;
+      font-weight: 400;
+    }
+
+    .login-box button {
+      width: 80%;
+      padding: 16px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #a8741a 0%, #d4af37 100%);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-box button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-box button:hover::before {
+      left: 100%;
+    }
+
+    .login-box button:hover {
+      background: linear-gradient(135deg, #000000 0%, #333333 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(168, 116, 26, 0.4);
+    }
+
+    .login-box button:active {
+      transform: translateY(0);
+    }
+
+    /* Enhanced separator */
+    .separator {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      margin: 35px 0;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+    }
+
+    .separator::before,
+    .separator::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #999, transparent);
+    }
+
+    .separator:not(:empty)::before {
+      margin-right: 15px;
+    }
+
+    .separator:not(:empty)::after {
+      margin-left: 15px;
+    }
+
+    .separator span {
+      background: rgba(255, 241, 211, 0.95);
+      padding: 0 15px;
+      font-weight: 600;
+      color: #a8741a;
+    }
+
+    /* Enhanced social buttons */
+    .social-btn {
+      width: 80%;
+      padding: 14px;
+      margin: 8px 0;
+      border: 2px solid #000000;
+      border-radius: 15px;
+      background: #000000;
+      color: white;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .social-btn:hover::before {
+      left: 100%;
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .social-btn:nth-of-type(1)::after {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>');
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .social-btn:nth-of-type(2)::after {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44-2.83 3.76-5.14 6.59-6.59l2.2-1.08c.31-.15.69-.04.89.26.45.67.86 1.38 1.23 2.12.14.28.07.62-.17.84l-1.68 1.69c-.2.2-.33.47-.36.76-.07.65-.26 1.28-.54 1.86l-.01.02c-.3.63-.68 1.21-1.13 1.73-.45.52-.97.98-1.54 1.35l-.02.01c-.58.38-1.21.66-1.86.83-.29.08-.56.21-.76.41l-1.69 1.68c-.22.24-.56.31-.84.17-.74-.37-1.45-.78-2.12-1.23-.3-.2-.41-.58-.26-.89l1.08-2.2z"/></svg>');
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .social-btn:hover {
+      background: #ff0000;
+      border-color: #ff0000;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 0, 0.3);
+    }
+
+    .social-btn:active {
+      transform: translateY(0);
+    }
+
+    .login-box .extra-links {
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .login-box .extra-links a {
+      color: #a8741a;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .login-box .extra-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #a8741a;
+      transition: width 0.3s ease;
+    }
+
+    .login-box .extra-links a:hover {
+      color: #000000;
+      transform: translateY(-1px);
+    }
+
+    .login-box .extra-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .login-box {
+        width: 95%;
+        padding: 40px 30px;
+      }
+
+      .login-box h2 {
+        font-size: 28px;
+      }
+
+      .login-box input,
+      .login-box button,
+      .social-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 30px 20px;
+      }
+
+      .login-box h2 {
+        font-size: 24px;
+      }
+    }
+
+    /* Loading animation for form submission */
+    .loading {
+      pointer-events: none;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form onsubmit="return validateLogin()">
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+      <button type="button" onclick="handleLogin()">Login</button>
+    </form>
+
+    <!-- Enhanced separator -->
+    <div class="separator"><span>OR</span></div>
+
+    <!-- Social logins -->
+    <button class="social-btn">Continue with Google</button>
+    <button class="social-btn">Continue with Mobile</button>
+
+    <div class="extra-links">
+      <a href="#">Forgot Password?</a>
+    </div>
+  </div>
+
+  <script>
+    function validateLogin() {
+      let username = document.getElementById("username").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      if (username === "" || password === "") {
+        alert("Please fill in both fields");
+        return false;
+      }
+
+      alert("Login Successful!");
+      window.location.href = "homepage.html"; // redirect
+      return false;
+    }
+
+    function handleLogin() {
+      const button = event.target;
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "" || password === "") {
+        // Add shake animation for empty fields
+        const emptyFields = document.querySelectorAll('input');
+        emptyFields.forEach(field => {
+          if (field.value.trim() === "") {
+            field.style.animation = 'shake 0.5s ease-in-out';
+            field.style.borderColor = '#ff0000';
+            setTimeout(() => {
+              field.style.animation = '';
+              field.style.borderColor = 'transparent';
+            }, 500);
+          }
+        });
+        alert("Please fill in both fields");
+        return false;
+      }
+
+      // Add loading state
+      button.classList.add('loading');
+      button.textContent = '';
+
+      // Simulate loading delay
+      setTimeout(() => {
+        alert("Login Successful!");
+        window.location.href = "index1.html"; // redirect
+      }, 1500);
+
+      return false;
+    }
+
+    // Add shake animation keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Add focus animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.parentElement.style.transform = 'scale(1.02)';
+        });
+        
+        input.addEventListener('blur', function() {
+          this.parentElement.style.transform = 'scale(1)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
